@@ -1,0 +1,181 @@
+(Docker videos)
+24-02-2025 (completed)
+26-02-2025 (completed)
+27-02-2025 (completed)
+28-02-2025 (completd it conatins war deployment to tghe conatiner by copying war file linux from linux conatiner )
+01-03-2025 (completed)
+02-02-2025 (sunday leave)
+03-03-2025(completed)
+
+
+
+
+
+
+docker commands 
+docker volumesa
+docker file
+docker taggong and pushing
+docker integration with jenkins
+
+
+
+
+
+docker commands -->
+
+docker pull ngnix
+what is dokcer  demenem  --> in docker dememen will contain dokcer conatiner image and all   
+
+docker pull imagename --> it will download the image from docker registry   if not present in local  system (it will check in path called docker demon 
+docker images  --> it will give the list of images
+nginx/apache2   --> these 2 are web servers --> these 2 run in port 80 
+docker run -d -p  hostport:containerport imageid/imagename --> it will rum your conatiner in detached mode(in background it will run )(here p means port )
+docker run -it -p hostport:containerport imageid/imagename --> it will rum your conatiner in imteractice mode(in background it will run )(here p meas port ) (if we use this we can run any commands in it 
+docker ps  --> it will give list of running containers
+docker ps -a --> it will give list of running and other state containers as well  (-a is nothing but all )
+docker stop container name /containerid --> it will stop the given container 
+docker start <conatiner name /containerid  --> it will startr the stopped container 
+docker rm containerid/containerid --> it will delete the given container  (wby using this we can delete only stopped container )
+docker rm -f containerid/containername -->by using we will delete the running conatiner forecefully
+docker inspection <conatinername/containerid --> this will give the full details of the conatiner like the base image of this conatiner any volumesa are connected to this container and any from which image we have created this container  
+docker network ls --> it will give list of network driers
+docker network create -d bridge <bridge network name> -->  it will create a custom bridge network(subnet range will allaocate 	automatically by docker)
+docker network create -d bridge <bridge network name> --subnet=192.168.1.0/24 --> it will create a custom bridge network with custom subnet
+docker run -d -p 82:80 --network mynet1 07ccdb783875   --> it is used to create an conatiner in our own created subnet here mynet is our own created network(by inspcecting the conatiner we can check the ip address is in our iwn network or not )
+docker exec -it <containerid/conatinername>  /bin/bash or bash or sh  --> it wii login onto the container (we need to give /bin/bash or bash os sh according to container we need to give )
+docker rm -f $(docker ps) --> it will delete all containers
+docker rmi -f <imageid/imagename> --> it will delete the docker image 
+docker rmi -f $(docker images) --> it will deletes all the images at a timme
+docker network rm <network id> --> it will deletes the network 
+docker network rm <networkname>  --> it will deletes the network  
+docker port <conatinerid/containername> --> it will display the ports of that conatiner
+docker cp filename containername/containerid:destinationpath --> it will copy a file to running container 	
+docker exec -it a57d5f8447f4 ls /usr/local/soft/tomcat/webapps --> wit will give the list of files and files and folders present in the webapps we can what ever command in place of ls here we given ls thast why it is giving list of files and folders in tha path  
+docker port containerid/containername --> it will give list the list of ports allocated to the containers  
+docker save  imagename:latest > imagename.tar --> it will convert your image into tar file  (here nginx is an image and latest means 
+                  download the latest version of the image and nad nginx.tar means its an tar name
+docker load < filename.tar --> it will extract the image from tar file 
+docker images prune -a --> it wil delete the unused images (no conatiner is presnet in the images those images will deletes)
+docker run -d -p 8080:8080 --name <custom conatinername> <image name>  --> it will rename the container name as well
+          as it will create an container that given port  (before creating conatiner we can use this)
+docker container rename <presentconatinername> <newconatinername> --> it will change the container name after creating
+                                                                            container (should done from root user) 
+docker commit <containername> <newimagename :latest> -->(latest meansnew changes also) it will create a new image with the container changes
+docker container diff <conatiner id > --> by using this we can find the which and all files and folders are modified
+                                                             after the container has been created 
+docker kill <conatinerid/conatainername> --> it will kills the that conatiner but it will showin history
+docker tag <oldtagname:1.0> <newtagname:1.0>  --> it will change the old image name to new image nameand creates an n
+                                       new image with new name here tag means image name
+
+
+
+
+
+									   
+ 
+ 
+   
+ scp -i "docker.pem" gameoflife.war ubuntu@ec2-16-16-104-27.eu-north-1.compute.amazonaws.com:~
+    --> the above command will copy the file to the linux  home directory ~means home directory
+
+
+
+note : for every container there is an ip address 
+
+how the containers getting ip address : when we create an conatiner by default all the conatiners will create under bridge network.bridge network has a subnet from that subnet conatiners getting an ip address
+By using conatiner ip address we can not access external world . so that wehn you run conatiner you need to do port forwarding
+you can create an multiple containers from  single image 
+
+e can not access conatiner port directly so that we are saying run that conatiner port on host port that is called port forwarding (8080:8080 here 1st 8080 is host port and 2nd 8080 is conatiner and i am saying that conatiner port should run in host port if 8080 is not available we can 8081 8082 8083 8084 8085)
+we can create multiple containers from single image
+netstat -ant --> by using command we can see which ports are running and are using 
+by changing ports we can create multiple conatiners (default host port is 80) and it should be different port for every containers 
+if we created any conatiner in a single in network they will communicate each other 
+to install ping in ubuntu os is   --> apt-get install iputils-ping  --> it will install the ping in ubuntu os 
+to work ifconfig in loggedin conatiner we should download apt-get net-tools 
+
+tomcat image ( donglsheng/tomccat9_jdk8 )
+
+
+cd /usr/local/
+cd soft (soft is nothing but softwares 
+int that we are having webapps
+/usr/local/soft/tomcat/webapps  (for donglsheng/tomcat9_jdk8      this mage webappps path)
+
+/usr/share/nginx/html   (this is the wbeappps path for the nginx image ) 
+
+
+
+if we pulled an image from regisry the respective image will download if it is not present in local and that image wwill 
+store only in var/lib/docker  from where ever we have pulled the image it will store only in docker path only it wont 
+save in any other path to see that image we have to go to the root use and we have to see by using the given path 
+
+image related files will stores in image folder 
+conatiners will store in containers folder
+networking related files will store in networking folder 
+  
+  
+  
+DOCKER VOLUMES --> volumes is nothing but these are the take the backup of conatiners and some times conatiners will 
+delete automatically because memory shortage at that if that conatiner is having an important data these volumes will backup
+the conatiners (if we need any particular directory backup we will use this )
+   Volumes are persistent data stores for containers, created and managed by Docker. You can create a volume explicitly using the docker volume create command
+   these volumes will store in this path  ( /var/lib/docker )
+  volume:volumes are two way synch up
+  why we are calling it as a two sync up means if we did any changes in volume it will apply to the cionatinewe as well as if we didi any changes in conatiner it will apply to the volumes
+  DCOKER VOLUME COMMANDS -->
+ docker volume create <columename> --> it will create the volume 
+ 
+docker run -d -p hostport:containerport -v volumename:container copy path <imageid/imagename>  (here destination path means which directory we need to take backup that path will give in destination path ) 
+        the above command --> it will attach the volume to the conatiner 
+docker volume ls --> it will give the list of volumes 
+volume inspect <volumename> --> it will give the detailed information  of the volume
+docker volume rm <volumename> --> it will delete the volume 
+NOTE :
+   --> we can not delete the volumes when they are attached to conatiners 
+   --> 
+   
+   
+DOCKER FILE :
+ 
+FROM          --> base image
+                   FROM ubuntu 
+MAINTAINER    --> maintainer is nothing but who is writing the dockef file  (name and it is not an mandatory in realtime 
+we will comapnay name or client name 
+                   FROM ubuntu
+				   MAINTAINER subbu
+RUN           --> it will install any software or to create any dorectory or file we will use run 
+                   FROM ubuntu
+				   MAINTAINER subbu
+				   RUN apt-get update
+				   RUN apt-get install tomcat -y
+COPY          --> if we want to copy anything from ec2instance to conatiner we will use this 
+ADD           --> it you want download anything from google we will use this ADD 
+                   FROM ubuntu
+				   MAINTAINER subbu
+				   RUN apt-get update
+				   RUN apt-get install tomcat -y
+				   ADD <URL> /home (that url software or anthing will install in the home path)
+ENV           --> if we want to set the environment variable we will use this env like JAVA OR M2
+                   (ex : ENV JAVA_HOME = homepath (here that software hone path we should give ex (/users/downloads/java))
+EXPOSE        -->  if we want to expose any of the port like if we are installing tomcat or nginx these ports will expose 
+				   FROM ubuntu
+				   MAINTAINER subbu
+				   RUN apt-get update
+				   RUN apt-get install tomcat -y
+				   ADD <TOMCAT SOFTWARE URL> /home 
+				   EXPOSE 8080
+
+
+
+CONATINERS ARE USED TO DEPLOY THE APPLICATION OR TO EXECTHE PROCESS F WE WANT TO ADEPLOY THE APPLCATION THAT APPLICATION
+SERVER SHOULD RUN CONTIUNOUSLY OTHER WISE THAT CONATINER WILL STOP 
+IF WE WANT TO EXECUTE THE PROCESS IN CONATINER ANY PROCESS SHOULD RUN CONTINUOUSLY TO RUN LIKE THAT 
+WE WILL USE CMD OR ENTRYPOINT 
+if conatiner could not stop any process in that conatiner should run continuously  so that the container will run 
+if no process is runinng the conatiuner the conatiner will stop 
+to run any process in the conatyiner we will use the CMD OR ENTRYPOINT 
+
+we can create multiuple tag name for an image
+

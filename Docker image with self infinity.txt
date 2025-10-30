@@ -1,0 +1,10 @@
+FROM nginx:latest
+MAINTAINER katakam
+CWORKDIR /home
+COPY gameoflife.war /home/local/wildfly/webapps
+RUN apt-get update -y && apt-get -y upgrade
+RUN apt-get install open-jdk17-jdk wget
+RUN wget https://github.com/wildfly/wildfly/releases/download/38.0.0.Final/wildfly-38.0.0.Final.tar.gz /home/wildfly.tar.tz
+RUN tar -xvf wildfly.tar.tz
+EXPOSE 8081
+CMD ["sleep"."infinity"]       --> sleep infinity will keep the process alive without stopping
